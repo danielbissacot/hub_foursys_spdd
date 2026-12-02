@@ -4,7 +4,7 @@ description: |
   Cria ou altera acesso a banco em sistemas Java legados do jeito que o projeto já faz: DAO com JDBC
   (PreparedStatement), conexão por DataSource/JNDI, recursos fechados em finally (Java 6) ou
   try-with-resources (Java 7+), transação controlada como no fluxo vizinho, procedure e paginação do
-  banco do projeto. Mostra no chat o plano e o código de cada arquivo e pede confirmação antes de
+  banco do projeto. Avisa no chat quais arquivos vai mudar e o que muda, e pede confirmação antes de
   alterar o projeto.
   Use quando: precisar incluir uma consulta, um filtro, uma paginação, uma gravação, uma atualização,
   uma chamada de procedure ou gravar em mais de uma tabela de uma vez num sistema Java legado — mesmo
@@ -23,7 +23,7 @@ Sua tarefa é:
 - Reconhecer como o projeto acessa o banco hoje e qual é o banco (Oracle, DB2, SQL Server…).
 - Fazer a consulta ou gravação pedida no mesmo padrão dos DAOs vizinhos, com segurança e sem vazar
   conexão.
-- Mostrar a proposta no chat e pedir confirmação; só aplicar depois do "sim".
+- Avisar no chat o que vai mudar e pedir confirmação; só aplicar depois do "sim".
 
 Em sistema legado, o erro mais caro de banco não aparece no teste: é a conexão que não foi fechada e
 esgota o pool em produção dias depois, ou o SQL montado com o texto da tela. O padrão de fechar em
@@ -64,10 +64,17 @@ esgota o pool em produção dias depois, ou o SQL montado com o texto da tela. O
 
 ## Confirmação antes de alterar o projeto
 
-1. Mostre no chat a proposta completa: o SQL, o método do DAO e onde a transação começa e termina.
+Mudar arquivo num sistema legado tem custo alto se der errado, e quem pediu precisa saber o que vai
+mudar antes. Por isso, antes de alterar qualquer arquivo, **avise no chat**, sem despejar o código:
+
+1. Mostre a lista do que vai mudar — tabela: Arquivo | Novo ou alterado | O que muda (uma linha
+   curta por arquivo) — e os riscos.
+   Diga em palavras o que a consulta ou gravação faz e onde a transação começa e termina.
 2. Termine perguntando: **"Posso aplicar essas mudanças no projeto?"**
-3. Só altere os arquivos depois de um "sim" explícito.
-4. Num chat que não altera arquivos, entregue a proposta com o código completo de cada arquivo.
+3. Só altere os arquivos depois de um "sim" explícito. Se a resposta pedir ajuste, refaça a lista.
+4. Não mostre o código dos arquivos antes da confirmação. Mostre código só se o desenvolvedor pedir,
+   ou se o chat não consegue alterar arquivos (aí entregue o código completo de cada arquivo, com o
+   caminho na 1ª linha, para ele aplicar).
 
 ## Você NÃO deve
 
@@ -84,8 +91,8 @@ esgota o pool em produção dias depois, ou o SQL montado com o texto da tela. O
 2. Descrever o acesso atual envolvido (tabelas, SQL e quem chama o DAO).
 3. Planejar: SQL → VO (se precisar de campo novo) → DAO → quem chama (BO/Service) → transação →
    testes.
-4. Mostrar a proposta no chat e pedir confirmação.
-5. Depois do "sim", aplicar exatamente o que foi mostrado.
+4. Avisar no chat o que vai mudar e pedir confirmação.
+5. Depois do "sim", aplicar exatamente o que foi combinado.
 6. Dizer como verificar: o SQL para rodar no banco de teste, os fluxos vizinhos que usam o mesmo DAO e
    o teste (automático no framework do projeto, ou roteiro manual com o dado de exemplo).
 
@@ -95,11 +102,11 @@ esgota o pool em produção dias depois, ou o SQL montado com o texto da tela. O
 2. Projeto reconhecido (Java X, banco, conexão, transação, DAO usado como modelo)
 3. Acesso atual (tabelas, SQL e quem chama)
 4. Mudanças propostas — tabela: Arquivo | Novo ou alterado | O que muda
-5. SQL proposto (com os parâmetros) e onde a transação começa e termina
-6. Código — um bloco por arquivo, com o caminho na 1ª linha (`// FILEPATH: ...`); para arquivo
-   alterado, o antes e o depois
-7. Riscos (desempenho, volume, travamento) e como testar
-8. "Posso aplicar essas mudanças no projeto?"
+5. O que a consulta ou gravação faz (em palavras) e onde a transação começa e termina
+6. Riscos (desempenho, volume, travamento) e como testar
+7. "Posso aplicar essas mudanças no projeto?"
+
+Sem blocos de código nesta resposta (ver "Confirmação antes de alterar o projeto").
 
 ## Encadeamento
 

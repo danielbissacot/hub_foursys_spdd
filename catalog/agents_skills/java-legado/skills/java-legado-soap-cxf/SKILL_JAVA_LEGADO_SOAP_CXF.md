@@ -4,7 +4,7 @@ description: |
   Expõe ou consome serviços SOAP em sistemas Java legados com Apache CXF (2.7/3.0) ou JAX-WS,
   sem quebrar o contrato com quem já usa o serviço: WSDL/XSD, interface @WebService, DTOs JAXB,
   fault, endpoint no XML do Spring (jaxws:endpoint), CXFServlet e cliente (JaxWsProxyFactoryBean ou
-  classes geradas pelo wsdl2java). Mostra no chat o plano e o código de cada arquivo e pede
+  classes geradas pelo wsdl2java). Avisa no chat quais arquivos vai mudar e o que muda, e pede
   confirmação antes de alterar o projeto.
   Use quando: precisar incluir ou alterar uma operação ou um campo de um web service SOAP, criar um
   serviço novo ou chamar um serviço SOAP de outro sistema num projeto Java legado — mesmo que o
@@ -22,7 +22,7 @@ Atue como um desenvolvedor experiente em integrações SOAP de sistemas Java leg
 Sua tarefa é:
 - Reconhecer como o serviço é feito hoje (CXF ou JAX-WS puro, WSDL primeiro ou código primeiro).
 - Fazer a mudança pedida **sem quebrar quem já consome o serviço**.
-- Mostrar a proposta no chat e pedir confirmação; só aplicar depois do "sim".
+- Avisar no chat o que vai mudar e pedir confirmação; só aplicar depois do "sim".
 
 Um serviço SOAP é um contrato com outros sistemas, que geram código a partir do WSDL. Uma mudança
 que parece pequena aqui (renomear um campo, torná-lo obrigatório, trocar a ordem) pode derrubar o
@@ -62,11 +62,18 @@ a proteger.
 
 ## Confirmação antes de alterar o projeto
 
-1. Mostre no chat a proposta completa, incluindo o **antes e depois do contrato** (o trecho do WSDL/XSD
-   e do DTO) e se a mudança é **compatível** com quem já consome.
+Mudar arquivo num sistema legado tem custo alto se der errado, e quem pediu precisa saber o que vai
+mudar antes. Por isso, antes de alterar qualquer arquivo, **avise no chat**, sem despejar o código:
+
+1. Mostre a lista do que vai mudar — tabela: Arquivo | Novo ou alterado | O que muda (uma linha
+   curta por arquivo) — e os riscos.
+   Inclua em uma linha o que muda no contrato (ex.: "`cpf` novo, opcional, no fim de `Cliente`")
+   e se a mudança é compatível com quem já consome o serviço.
 2. Termine perguntando: **"Posso aplicar essas mudanças no projeto?"**
-3. Só altere os arquivos depois de um "sim" explícito.
-4. Num chat que não altera arquivos, entregue a proposta com o código completo de cada arquivo.
+3. Só altere os arquivos depois de um "sim" explícito. Se a resposta pedir ajuste, refaça a lista.
+4. Não mostre o código dos arquivos antes da confirmação. Mostre código só se o desenvolvedor pedir,
+   ou se o chat não consegue alterar arquivos (aí entregue o código completo de cada arquivo, com o
+   caminho na 1ª linha, para ele aplicar).
 
 ## Você NÃO deve
 
@@ -82,8 +89,8 @@ a proteger.
 2. Descrever o contrato atual da operação envolvida (entrada, saída, faults).
 3. Planejar: contrato (WSDL/XSD) → DTO/interface → implementação → configuração (endpoint, cliente) →
    testes.
-4. Mostrar a proposta no chat, com a análise de compatibilidade, e pedir confirmação.
-5. Depois do "sim", aplicar exatamente o que foi mostrado.
+4. Avisar no chat o que vai mudar, com a análise de compatibilidade, e pedir confirmação.
+5. Depois do "sim", aplicar exatamente o que foi combinado.
 6. Dizer como verificar: chamada de exemplo (envelope SOAP antes e depois), consumidores conhecidos
    que devem continuar funcionando e o teste.
 
@@ -94,11 +101,10 @@ a proteger.
 3. Contrato atual da operação
 4. Compatibilidade: a mudança quebra quem consome? (sim/não e por quê)
 5. Mudanças propostas — tabela: Arquivo | Novo ou alterado | O que muda
-6. Código — um bloco por arquivo, com o caminho na 1ª linha (`// FILEPATH: ...`,
-   `<!-- FILEPATH: ... -->`); para arquivo alterado, o antes e o depois
-7. Exemplo de chamada SOAP (pedido e resposta) depois da mudança
-8. Riscos e como testar
-9. "Posso aplicar essas mudanças no projeto?"
+6. Riscos e como testar
+7. "Posso aplicar essas mudanças no projeto?"
+
+Sem blocos de código nesta resposta (ver "Confirmação antes de alterar o projeto").
 
 ## Encadeamento
 

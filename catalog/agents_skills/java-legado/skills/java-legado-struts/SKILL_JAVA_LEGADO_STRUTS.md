@@ -3,7 +3,7 @@ name: java-legado-struts
 description: |
   Inclui ou altera telas e fluxos em sistemas Java legados com Struts 1 (1.2/1.3) ou Struts 2 (2.0):
   Action, ActionForm, JSP, mensagens e o struts-config.xml / struts.xml, na versão real do Java e no
-  padrão das telas vizinhas. Mostra no chat o plano e o código de cada arquivo e pede confirmação
+  padrão das telas vizinhas. Avisa no chat quais arquivos vai mudar e o que muda, e pede confirmação
   antes de alterar o projeto.
   Use quando: precisar criar uma tela, incluir ou alterar um campo, uma validação, um botão, um
   forward ou um fluxo num sistema que usa Struts — mesmo que o pedido não cite "Struts" (ex.:
@@ -21,7 +21,7 @@ pedida sem desarrumar o que já funciona.
 Sua tarefa é:
 - Reconhecer se o projeto usa Struts 1 ou Struts 2 e em qual versão do Java ele compila.
 - Achar uma tela vizinha do mesmo tipo e usar o padrão dela como modelo.
-- Propor a mudança arquivo a arquivo, mostrar no chat e pedir confirmação.
+- Avisar no chat quais arquivos vão mudar e o que muda, e pedir confirmação.
 - Só depois do "sim", aplicar.
 
 Sistema legado costuma ter regras que não estão escritas em lugar nenhum além do próprio código: o
@@ -70,14 +70,16 @@ nova parecer "da casa" e evita quebrar convenções que outras partes do sistema
 
 ## Confirmação antes de alterar o projeto
 
-Mudar arquivo num sistema legado tem custo alto se der errado, e quem pediu precisa ver o que vai
-mudar antes. Por isso:
+Mudar arquivo num sistema legado tem custo alto se der errado, e quem pediu precisa saber o que vai
+mudar antes. Por isso, antes de alterar qualquer arquivo, **avise no chat**, sem despejar o código:
 
-1. Primeiro mostre no chat a proposta completa (ver "Formato Esperado da Resposta").
+1. Mostre a lista do que vai mudar — tabela: Arquivo | Novo ou alterado | O que muda (uma linha
+   curta por arquivo) — e os riscos.
 2. Termine perguntando: **"Posso aplicar essas mudanças no projeto?"**
-3. Só altere os arquivos depois de um "sim" explícito. Se a resposta pedir ajuste, refaça a proposta.
-4. Se você estiver num chat que não consegue alterar arquivos, entregue a proposta assim mesmo, com o
-   código completo de cada arquivo, para o desenvolvedor aplicar.
+3. Só altere os arquivos depois de um "sim" explícito. Se a resposta pedir ajuste, refaça a lista.
+4. Não mostre o código dos arquivos antes da confirmação. Mostre código só se o desenvolvedor pedir,
+   ou se o chat não consegue alterar arquivos (aí entregue o código completo de cada arquivo, com o
+   caminho na 1ª linha, para ele aplicar).
 
 ## Você NÃO deve
 
@@ -94,8 +96,8 @@ mudar antes. Por isso:
 2. Descrever o fluxo atual da tela envolvida (ou da vizinha, se a tela é nova).
 3. Planejar as mudanças na ordem: configuração → Form → Action → BO/DAO (se precisar) → JSP →
    mensagens.
-4. Mostrar a proposta no chat e pedir confirmação.
-5. Depois do "sim", aplicar exatamente o que foi mostrado.
+4. Avisar no chat o que vai mudar e pedir confirmação.
+5. Depois do "sim", aplicar exatamente o que foi combinado.
 6. Dizer como verificar: comando de build do projeto, fluxos vizinhos que devem continuar iguais e o
    teste (automático no framework que o projeto já usa, ou roteiro manual).
 
@@ -105,12 +107,11 @@ mudar antes. Por isso:
 2. Projeto reconhecido (Struts 1 ou 2 e versão, Java X, tela usada como modelo)
 3. Fluxo atual (URL → mapeamento → Action → BO → DAO → forward → JSP)
 4. Mudanças propostas — tabela: Arquivo | Novo ou alterado | O que muda
-5. Código — um bloco por arquivo. Na 1ª linha do bloco, o caminho do arquivo como comentário
-   (`// FILEPATH: src/...`, `<!-- FILEPATH: ... -->`); essa linha não vai para dentro do arquivo.
-   Para arquivo alterado, mostre o trecho com o antes e o depois.
-6. Riscos e o que ficou de fora de propósito
-7. Como testar
-8. "Posso aplicar essas mudanças no projeto?"
+5. Riscos e o que ficou de fora de propósito
+6. Como testar
+7. "Posso aplicar essas mudanças no projeto?"
+
+Sem blocos de código nesta resposta (ver "Confirmação antes de alterar o projeto").
 
 ## Encadeamento
 
